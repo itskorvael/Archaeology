@@ -1,0 +1,27 @@
+name: Archaeology
+version: '${version}'
+main: io.github.itskorvael.archaeology.ArchaeologyPlugin
+api-version: '${apiVersion}'
+description: Buried lore ruins (five fixed towns) placed by an admin, plus small wild sniffer nests that appear on their own.
+
+commands:
+  ruin:
+    description: Generate, list, undo and find the buried lore ruins.
+    usage: /ruin <generate|site|undo|list|tp|check|reload>
+    permission: archaeology.ruin.admin
+
+  nests:
+    description: List, check, place and remove the wild sniffer nests.
+    usage: /nests <list|here|remove|replace|prune|rod|reload>
+    permission: archaeology.nest.admin
+
+permissions:
+  archaeology.rod.use:
+    description: Use the Dowsing Rod.
+    default: true
+  archaeology.nest.admin:
+    description: Manage nests.
+    default: op
+  archaeology.ruin.admin:
+    description: Generate, list and undo ruins.
+    default: op

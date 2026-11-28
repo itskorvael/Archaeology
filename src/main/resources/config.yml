@@ -1,0 +1,575 @@
+# Archaeology: five fixed lore ruins, placed by an admin with /ruin generate <town> [size] [seed].
+#
+# Item names and lore below are in Varnorvaan only (no English), plain text. The English meanings are in comments for
+# the admin. Do not change the spelling of any Varnorvaan word.
+#
+# Every find is random: each suspicious block rolls its contents from the lists below when the ruin is placed, with
+# no seed, so no two ruins hold the same finds. (The seed on /ruin generate only controls the layout.)
+# Changing this file needs /ruin reload. Changes only affect ruins placed after that.
+
+ruins:
+  # How many blocks are placed or restored per tick. Lower this if a big ruin makes the server stutter.
+  blocks-per-tick: 400
+  # /ruin generate <town> <size>: size is the half-width of the footprint in blocks.
+  min-size: 5
+  max-size: 24
+  # false: a town can only have one ruin at a time (undo it first).
+  allow-multiple-per-town: false
+  # How often a suspicious block holds a common, uncommon or rare find. The legendary find is separate: one block
+  # per ruin, if that town's legendary has not been found and is not in another ruin. Per-town override: rarity-weights.
+  rarity-weights:
+    common: 70
+    uncommon: 22
+    rare: 8
+
+  # Surface traces: a few small signs above a buried ruin, so a sharp-eyed player can tell something lies under the
+  # ground. They are planned with the ruin, are part of its saved snapshot (so /ruin undo puts the ground back), and only
+  # go on natural ground over the ruin's footprint with clear air above, never over water. Defaults for every town;
+  # a town can override any of this in its own surface-traces section (it replaces the same keys).
+  #   enabled       false switches traces off (for every town here, for one town in its own section)
+  #   chance        chance that a main ruin gets any traces at all
+  #   count         how many a main ruin gets when it does (at most 6)
+  #   site-chance   the same for an outlying site; site-count at most 2
+  #   types         a weighted list; blocks come from the town's palette (role), so every town looks like itself
+  #                   pillar  height 2-3 blocks of the role's stone standing above ground; the top is cracked or mossy
+  #                   stone   a boulder: one block (half the time two) standing on the ground, cracked or mossy where the stone has such a form
+  #                   patch   size 3-5 blocks of the ground turned to the role's block, half of them from mix (gravel, coarse dirt)
+  #                   ring    wells only: part of the stone ring of the shaft, with gaps, mostly one block high
+  #                 A town can have a palette role of its own just for traces (see marker in Kelminnra) and name it as the role.
+  surface-traces:
+    enabled: true
+    chance: 0.8
+    count: {min: 2, max: 4}
+    site-chance: 0.6
+    site-count: {min: 1, max: 2}
+    types:
+      - {type: pillar, weight: 5, height: 2-3, role: wall}
+      - {type: stone, weight: 4, role: rubble}
+      - {type: patch, weight: 2, size: 3-5, role: floor, mix: [gravel, coarse_dirt]}
+      - {type: ring, weight: 6, role: wall}
+
+  # Each town:
+  #   surface-traces   optional: overrides the section above for this town (chance, count, site-chance, site-count, types)
+  #   shape            standard | sunken | round-tower | two-styles | sparse | watchtower | well | cellar | graveyard
+  #   size             default half-width in blocks
+  #   depth            how far the top of the ruin is buried below the ground at its middle, where the admin stood (3-10 intended). Blocks that would have less than 2 blocks of ground over them (the low side of a hill) are left out, and a spot where more than 40% would stick out is refused
+  #   suspicious-count how many suspicious blocks the ruin holds
+  #   suspicious-type  auto (follows the ground around the ruin) | sand | gravel
+  #   suspicious-default  used when the ground is neither sand nor gravel
+  #   decay            0-1, how much of the structure is missing or turned to rubble
+  #   loot-table       optional, e.g. example:archaeology/emmbrou. If set, blocks use that datapack loot table
+  #                    (rolled when brushed) instead of the lists below. Leave empty to use the lists.
+  #   palette          block: weight, per role (wall, floor, rubble, accent, roots, decor). decor is optional: odd things
+  #                    (cobwebs, a cauldron, a broken fence) that lie about in the open rooms.
+  #                    Wall tops also turn into stairs and slabs of the same stone where that block exists, and open rooms have a
+  #                    roof of the wall stone at the ruin's top level, and patches of sand or gravel (up to 3 blocks thick) lie over
+  #                    the ruin, never over its middle.
+  #   outliers         optional. Small sites placed around the main ruin when an admin runs /ruin generate <town>
+  #                    (add "solo" to skip them). Each is a ruin of its own with its own suspicious blocks, never holds
+  #                    the legendary, and is undone together with the main ruin. Needs the town's wall, floor and rubble
+  #                    palette roles (a two-styles town uses its masonry roles).
+  #                      count / distance / size / depth / suspicious-count   {min, max}; distance is from the main ruin's middle
+  #                      shapes           watchtower | well | cellar | graveyard, with a weight each
+  #                      rarity-weights   common / uncommon / rare for these sites only; leave a key out to use the town's
+  #                      enabled          false turns the sites off for this town
+  #                    /ruin site <shape> <town> places one such site where you stand.
+  #   loot             common / uncommon / rare lists, and one legendary
+  #                    entry: item, weight (default 10), name, lore (list of lines), amount (1 or 1-3), damage (0-1)
+  towns:
+    emmbrou:
+      # Mother-town. The oldest town; all others were founded from it. Farmers who kept sniffers.
+      display-name: Emmbrou
+      shape: sunken
+      size: 14
+      depth: {min: 7, max: 10}
+      suspicious-count: 14
+      suspicious-type: auto
+      suspicious-default: gravel
+      decay: 0.35
+      loot-table: ""
+      # Outlying sites: small ruins of their own (each with its own suspicious blocks) a short walk from the main ruin. Farm wells and root cellars, a burial ground.
+      surface-traces:
+        chance: 0.8
+        count: {min: 2, max: 4}
+      outliers:
+        count: {min: 2, max: 3}
+        distance: {min: 26, max: 48}
+        size: {min: 5, max: 7}
+        depth: {min: 3, max: 5}
+        suspicious-count: {min: 3, max: 5}
+        shapes: {well: 3, cellar: 3, graveyard: 2, watchtower: 1}
+        rarity-weights: {common: 80, uncommon: 17, rare: 3}
+      palette:
+        wall: {mossy_cobblestone: 5, cobblestone: 2, mossy_stone_bricks: 2, mud_bricks: 3, moss_block: 1}
+        floor: {mossy_cobblestone: 4, rooted_dirt: 2, coarse_dirt: 1, clay: 3, packed_mud: 2}
+        rubble: {cobblestone: 4, mossy_cobblestone: 3, rooted_dirt: 2, clay: 2}
+        roots: {hanging_roots: 1}
+        # lying about in the open rooms
+        decor: {cobweb: 4, hay_block: 2, composter: 1, cauldron: 1, flower_pot: 1, moss_carpet: 3, brown_terracotta: 1}
+      loot:
+        common:
+          - {item: sheaf_pottery_sherd, weight: 6}
+          - {item: plenty_pottery_sherd, weight: 6}
+          - {item: snort_pottery_sherd, weight: 6}
+          - {item: bone, weight: 10, amount: 1-2}
+          - {item: brick, weight: 10, amount: 1-3}
+          - {item: wheat_seeds, weight: 10, amount: 1-4}
+          - {item: torchflower_seeds, weight: 6}
+          - {item: pitcher_pod, weight: 6}
+        uncommon:
+          # Old-animal bone (a sniffer's). From the Age of Peace.
+          - item: bone
+            name: "Graum Vild Bann"
+            lore: ["Ud Saum Tiv."]
+          # Animal binding (a leash). It fled. (The animal is gone; backs up the nest lore.)
+          - item: lead
+            name: "Vild Trinn"
+            lore: ["Sa fluunad."]
+          # Old pot. From Emmbrou.
+          - item: flower_pot
+            name: "Graum Kett"
+            lore: ["Ud Emmbrou."]
+          # Grower's blade. People grew things on this land.
+          - item: stone_hoe
+            name: "Uudor Skarn"
+            lore: ["Maunar uudad ap ith dar."]
+            damage: 0.6
+        rare:
+          # Child's hand (a brick with a handprint). A child made this.
+          - item: brick
+            name: "Lenn Fald"
+            lore: ["Ves lenn gerrad ith."]
+          # Inscribed stone. All people came from this home.
+          - item: chiseled_stone_bricks
+            name: "Rithen Harg"
+            lore: ["Emmbrou.", "Ann maunar aumad ud ith hald."]
+          # Inscribed stone. People kept the old animals. After the Exile War, the animals fled into the sand.
+          # (This is the lore reason the random sniffer nests exist.)
+          - item: chiseled_stone_bricks
+            name: "Rithen Harg"
+            lore: ["Emmbrou.", "Maunar hentad graum vildar. Sinn Uttor Grall, vildar fluunad im griss."]
+        # Old animal. From the Age of Peace. The only sniffer egg in any ruin.
+        legendary:
+          item: sniffer_egg
+          name: "Graum Vild"
+          lore: ["Ud Saum Tiv."]
+
+    hargaival:
+      # Stone-song. The masons who carved the three under-halls (the caves holding the Three Portals).
+      # Place this ruin near the caves.
+      display-name: Hargaival
+      shape: standard
+      size: 12
+      depth: {min: 4, max: 7}
+      suspicious-count: 11
+      suspicious-type: auto
+      suspicious-default: gravel
+      decay: 0.20
+      loot-table: ""
+      # Outlying sites: small ruins of their own (each with its own suspicious blocks) a short walk from the main ruin. Masons' watchtowers and stores.
+      # The masons built to last: more broken pillar tops.
+      surface-traces:
+        chance: 0.9
+        count: {min: 3, max: 5}
+        types:
+          - {type: pillar, weight: 6, height: 2-3, role: wall}
+          - {type: stone, weight: 3, role: rubble}
+          - {type: patch, weight: 2, size: 2-4, role: floor, mix: [gravel, coarse_dirt]}
+          - {type: ring, weight: 6, role: wall}
+      outliers:
+        count: {min: 2, max: 3}
+        distance: {min: 26, max: 48}
+        size: {min: 5, max: 7}
+        depth: {min: 3, max: 5}
+        suspicious-count: {min: 3, max: 5}
+        shapes: {watchtower: 3, cellar: 3, well: 2, graveyard: 1}
+        rarity-weights: {common: 80, uncommon: 17, rare: 3}
+      palette:
+        wall: {stone_bricks: 4, chiseled_stone_bricks: 2, deepslate_tiles: 3, polished_deepslate: 2}
+        floor: {deepslate_tiles: 5, polished_deepslate: 3, stone_bricks: 2}
+        rubble: {cracked_stone_bricks: 4, cobblestone: 2, cracked_deepslate_tiles: 3, deepslate: 1}
+        decor: {cobweb: 4, chiseled_stone_bricks: 1, stonecutter: 1, iron_bars: 2, cobblestone_slab: 2}
+      loot:
+        common:
+          - {item: miner_pottery_sherd, weight: 6}
+          - {item: shelter_pottery_sherd, weight: 6}
+          - {item: flint, weight: 10, amount: 1-3}
+          - {item: cobblestone, weight: 10, amount: 1-4}
+          - {item: iron_nugget, weight: 10, amount: 1-3}
+        uncommon:
+          # Masons' song (a horn). The masons sing under the mountain.
+          - item: goat_horn
+            name: "Hargor Aival"
+            lore: ["Hargor aival ur krag."]
+          # Mason's wedge. A mason made this.
+          - item: flint
+            name: "Hargor Kil"
+            lore: ["Ves hargor gerrad ith."]
+        rare:
+          # Inscribed stone. The masons' song. Break, break. The stone falls.
+          - item: chiseled_stone_bricks
+            name: "Rithen Harg"
+            lore: ["Hargor aival.", "Krou, krou. Harg sig."]
+          # Inscribed stone. The masons did not know what they built.
+          - item: chiseled_deepslate
+            name: "Rithen Harg"
+            lore: ["Hargaival.", "Hargor nar kennad hwis sar stavad."]
+          # Inscribed stone. Three under-halls. The masons built them in song.
+          - item: chiseled_stone_bricks
+            name: "Rithen Harg"
+            lore: ["Trou urhaldar.", "Hargor stavad sar im aival."]
+        # Cave blade. This blade carved an under-hall.
+        legendary:
+          item: iron_pickaxe
+          name: "Urhald Skarn"
+          lore: ["Ith skarn stavad urhald."]
+          damage: 0.9
+
+    kelminnra:
+      # Where the stars are remembered. Star-watchers and the first map-makers.
+      display-name: Kelminnra
+      shape: round-tower
+      size: 11
+      depth: {min: 3, max: 6}
+      suspicious-count: 11
+      suspicious-type: auto
+      suspicious-default: sand
+      decay: 0.30
+      loot-table: ""
+      # Outlying sites: small ruins of their own (each with its own suspicious blocks) a short walk from the main ruin. Star-watchers' towers and desert wells.
+      surface-traces:
+        chance: 0.8
+        count: {min: 2, max: 4}
+        # Sandstone blends into the desert, so Kelminnra's traces are pale columns and boulders from its marker role.
+        types:
+          - {type: pillar, weight: 6, height: 2-3, role: marker}
+          - {type: stone, weight: 4, role: marker}
+          - {type: patch, weight: 1, size: 3-4, role: marker, mix: []}
+          - {type: ring, weight: 6, role: marker}
+      outliers:
+        count: {min: 2, max: 3}
+        distance: {min: 26, max: 48}
+        size: {min: 5, max: 7}
+        depth: {min: 3, max: 5}
+        suspicious-count: {min: 3, max: 5}
+        shapes: {watchtower: 4, well: 3, graveyard: 1, cellar: 1}
+        rarity-weights: {common: 80, uncommon: 17, rare: 3}
+      palette:
+        wall: {sandstone: 5, cut_sandstone: 3, chiseled_sandstone: 1}
+        floor: {smooth_sandstone: 4, sandstone: 3, terracotta: 2, clay: 1}
+        rubble: {sandstone: 5, cut_sandstone: 3, smooth_sandstone: 1, terracotta: 1}
+        # Only used by surface traces: pale columns that stand out against sand and sandstone.
+        marker: {quartz_pillar: 4, calcite: 3, chiseled_quartz_block: 1}
+        decor: {cobweb: 3, candle: 2, sandstone_slab: 3, cauldron: 1, glass_pane: 1}
+        # broken glass: panes set into the tower wall at window height
+        accent: {glass_pane: 1}
+      loot:
+        common:
+          - {item: explorer_pottery_sherd, weight: 6}
+          - {item: prize_pottery_sherd, weight: 6}
+          - {item: paper, weight: 10, amount: 1-3}
+          - {item: glass_pane, weight: 10, amount: 1-3}
+          - {item: sand, weight: 10, amount: 1-4}
+        uncommon:
+          # Map-maker's black (ink). I wrote a hundred maps. (Same number as the burn record in the bunker.)
+          - item: ink_sac
+            name: "Darrithor Dol"
+            lore: ["Ad rithad dorn darrithar."]
+          # Burned map. Scraps of the maps the king had burned. These are the treasure-map fragments.
+          # PLACEHOLDER: the fragment lines below, and what a full set reveals, are for the admin to fill in.
+          # Add more entries like this one to make more fragments.
+          - item: paper
+            name: "Brannen Darrith"
+            lore: ["...nouk urhald ur...", "...dun tuun lith ud..."]
+        rare:
+          # Inscribed stone. One star is here every night. It does not fall. (the north star)
+          - item: chiseled_sandstone
+            name: "Rithen Harg"
+            lore: ["Kelminnra.", "Ves kel ithra ann wern. Sa nar sig."]
+          # Star-watcher's glass.
+          - item: spyglass
+            name: "Kelminnor Skirr"
+            lore: ["Ud Kelminnra."]
+          # Inscribed stone. The sky was the first map.
+          - item: chiseled_sandstone
+            name: "Rithen Harg"
+            lore: ["Kelminnra.", "Hwel sithad osk darrith."]
+        # Star map. From the stars, I write the land.
+        legendary:
+          item: paper
+          name: "Kel Darrith"
+          lore: ["Ud kelar, ad rith dar."]
+
+    dunvors:
+      # Two hearts. Humans and the kindreds lived here together in the Age of Peace. Burned in the war.
+      display-name: Dunvors
+      shape: two-styles
+      size: 14
+      depth: {min: 3, max: 6}
+      suspicious-count: 12
+      suspicious-type: auto
+      suspicious-default: gravel
+      decay: 0.40
+      loot-table: ""
+      # Outlying sites: small ruins of their own (each with its own suspicious blocks) a short walk from the main ruin. Burial grounds of the two peoples, wells and cellars.
+      surface-traces:
+        chance: 0.85
+        count: {min: 2, max: 5}
+      outliers:
+        count: {min: 2, max: 3}
+        distance: {min: 26, max: 48}
+        size: {min: 5, max: 7}
+        depth: {min: 3, max: 5}
+        suspicious-count: {min: 3, max: 5}
+        shapes: {graveyard: 3, well: 2, cellar: 2, watchtower: 2}
+        rarity-weights: {common: 80, uncommon: 17, rare: 3}
+      palette:
+        # style one: masonry
+        masonry-wall: {blackstone: 5, polished_blackstone_bricks: 3, cracked_polished_blackstone_bricks: 2}
+        masonry-floor: {polished_blackstone: 5, blackstone: 3}
+        # style two: burned timber frames, next to the masonry
+        timber-wall: {stripped_dark_oak_log: 4, stripped_dark_oak_wood: 2, dark_oak_planks: 3}
+        timber-floor: {dark_oak_planks: 5, coal_block: 1}
+        timber-beam: {stripped_dark_oak_log: 1}
+        rubble: {coal_block: 3, blackstone: 4, stripped_dark_oak_log: 2}
+        decor: {cobweb: 3, coal_block: 2, blackstone_slab: 3, dark_oak_fence: 2, cauldron: 1}
+      loot:
+        common:
+          - {item: friend_pottery_sherd, weight: 6}
+          - {item: heart_pottery_sherd, weight: 6}
+          - {item: heartbreak_pottery_sherd, weight: 6}
+          - {item: charcoal, weight: 10, amount: 1-3}
+          - {item: bone, weight: 10, amount: 1-2}
+        uncommon:
+          # Love-gold (a ring). Two names. A hint of a marriage between the two peoples.
+          - item: gold_nugget
+            name: "Hwenn Ild"
+            lore: ["Dun vaithar."]
+          # Grave stone. Rest well, friend.
+          - item: polished_blackstone
+            name: "Talra Harg"
+            lore: ["Suun maud, vinn."]
+          # Burned wood.
+          - item: charcoal
+            name: "Brannen Trom"
+            lore: ["Ud Dunvors."]
+        rare:
+          # Old pot. Two hands made this.
+          - item: flower_pot
+            name: "Graum Kett"
+            lore: ["Dun fald gerrad ith."]
+          # Inscribed stone. Peace from speech, not from the blade.
+          - item: chiseled_polished_blackstone
+            name: "Rithen Harg"
+            lore: ["Dunvors.", "Saum ud vaan, nar ud skarn."]
+          # Inscribed stone. Two peoples, one home.
+          - item: chiseled_stone_bricks
+            name: "Rithen Harg"
+            lore: ["Dunvors.", "Dun lod, ves hald."]
+        # Two-tongue stone. The same words in both languages.
+        legendary:
+          item: chiseled_polished_blackstone
+          name: "Dun Vaan Harg"
+          # Line 1 Varnorvaan: Two peoples, one home. Line 2 Kyn-Tahl: Two kin, one shelter (vorn, the shared root of varn).
+          lore: ["Dun lod, ves hald.", "Dun kyn, ves vorn."]
+
+    dussvell:
+      # Ash-meadow. First town to fall in the war; its real name is lost. Almost nothing is left, so: few suspicious
+      # blocks and no legendary.
+      display-name: Dussvell
+      shape: sparse
+      size: 8
+      depth: {min: 3, max: 5}
+      suspicious-count: 3
+      suspicious-type: gravel
+      suspicious-default: gravel
+      decay: 0.60
+      loot-table: ""
+      # Outlying sites: small ruins of their own (each with its own suspicious blocks) a short walk from the main ruin. Only a trace: one or two small sites.
+      # Sand drifts over a lot of this ground, so only a few traces show.
+      surface-traces:
+        chance: 0.7
+        count: {min: 1, max: 3}
+      outliers:
+        count: {min: 1, max: 2}
+        distance: {min: 18, max: 32}
+        size: {min: 4, max: 5}
+        depth: {min: 3, max: 4}
+        suspicious-count: {min: 1, max: 2}
+        shapes: {graveyard: 3, well: 2}
+        rarity-weights: {common: 80, uncommon: 17, rare: 3}
+      palette:
+        # foundation stones
+        wall: {andesite: 3, cobblestone: 3, tuff: 2}
+        # ash-gray gravel
+        floor: {gravel: 1}
+        rubble: {gravel: 9, cobblestone: 1}
+      loot:
+        common:
+          - {item: burn_pottery_sherd, weight: 6}
+          - {item: skull_pottery_sherd, weight: 6}
+          - {item: mourner_pottery_sherd, weight: 6}
+          - {item: danger_pottery_sherd, weight: 6}
+          # Duss: ash.
+          - {item: gunpowder, weight: 10, name: "Duss", amount: 1-3}
+          - {item: gravel, weight: 10, amount: 1-4}
+        uncommon:
+          # Broken shield.
+          - item: shield
+            name: "Krouen Baud"
+            damage: 0.9
+          # Grave stone. No one remembers his name.
+          - item: cobblestone
+            name: "Talra Harg"
+            lore: ["Narann minn sa vaith."]
+          # Burned spear. No lore.
+          - item: stick
+            name: "Brannen Gaar"
+        rare:
+          # Inscribed stone, almost worn away: the end of the town's lost real name.
+          - item: cobblestone
+            name: "Rithen Harg"
+            lore: ["...vell.", "...sith..."]
+          # Soldier's name-tag. The first day of the Exile War.
+          - item: name_tag
+            name: "Drenn Vaith"
+            lore: ["Uttor Grall osk lith."]
+
+# Nests: small, wild, random sites. 1-4 suspicious blocks buried 1-3 blocks down in natural sand or gravel. They are
+# not part of the five ruins: no lore, no structure, no undo. They appear on their own (when a chunk first loads, and
+# every so often in chunks that are already loaded), they are the only repeatable source of sniffer eggs, and an
+# admin can check or place one with /nests here. Changing this section needs /nests reload.
+#
+# Nests are on by default. They change the world by themselves; set enabled: false to switch them off.
+nests:
+  enabled: true
+  # Worlds nests may appear in. Empty = every normal (overworld-type) world.
+  worlds: []
+  # A spot must be in one of these biomes (and have sand or gravel at the surface).
+  biomes: [desert, badlands, eroded_badlands, wooded_badlands, beach]
+  # How deep under the surface the nest is, and how many suspicious blocks it has.
+  depth: {min: 1, max: 3}
+  blocks: {min: 1, max: 4}
+  # Chance that a chunk, the first time it loads, gets a nest attempt.
+  chunk-chance: 0.05
+  # Also place nests over time, in chunks that are already loaded.
+  spawn-over-time:
+    enabled: true
+    interval-minutes: 360
+    attempts: 5
+  # Spacing and caps.
+  min-distance-between: 48
+  max-unbrushed-per-region: 3        # a region is 512x512 blocks
+  max-unbrushed-world: 40
+  min-distance-from-spawn: 64
+  min-distance-from-ruin: 16
+  min-distance-from-player: 24       # so a nest never appears in front of someone
+  # No built block (planks, bricks, glass, chests, rails, workstations...) may be this close, so a nest never ends up
+  # in a base. Nothing here knows about claims: there is no claims plugin link yet.
+  clear-radius-of-builds: 6
+  # An unbrushed nest older than this is put back to plain ground (frees the caps). 0 = never.
+  remove-unbrushed-after-days: 14
+  # Season rules, read from a PlaceholderAPI placeholder. For RealisticSeasons (identifier rs) the season of a world is
+  # %rs_season_<worldname>%, and {world} below is replaced by each world's name. It returns WINTER, SPRING, SUMMER or
+  # FALL (matched without regard to case). Check it on your server with /papi parse me %rs_season_world% (use your
+  # world's name). If PlaceholderAPI is missing, the placeholder does not resolve, or the season cycle is disabled for
+  # a world, the season rules are ignored for it and nests behave year-round.
+  seasons:
+    enabled: true
+    placeholder: "%rs_season_{world}%"
+    allowed: [spring, summer]
+    # Factor on the egg chance (both kinds of nest) in a season. Season names are matched with "contains" against what
+    # the placeholder returns. A season that is not listed counts as 1.
+    egg-multiplier: {spring: 1.5, summer: 1.5, fall: 0.5, autumn: 0.5}
+    # In these seasons every unbrushed nest older than the grace period is put back to plain ground (the next time its
+    # chunk is loaded). Together with "allowed" this means nests laid in warm months are gone when winter starts.
+    wash-away: [winter]
+    wash-away-grace-hours: 24
+  # The egg: at most one per nest, chosen by chance per nest, and only while the region holds fewer unfound eggs than
+  # the limit. This is what keeps sniffer eggs slow to come by.
+  egg:
+    chance: 0.10
+    max-unfound-per-region: 1
+  # Soil nests: the same small pockets, but buried in ordinary ground (grass over dirt) in these warm, open biomes, so
+  # nests are not limited to sand. The pocket is suspicious sand (or gravel, see type) in the dirt. A spot qualifies when
+  # its top block is one of "surface" and the block at nest depth is one of "ground". They share the caps above with
+  # sand nests, and have their own, lower egg chance.
+  soil:
+    enabled: true
+    biomes: [plains, sunflower_plains, savanna, savanna_plateau, windswept_savanna]
+    surface: [grass_block, dirt, coarse_dirt, podzol]
+    ground: [dirt, coarse_dirt, rooted_dirt, podzol]
+    type: sand
+    egg-chance: 0.05
+  # Surface signs: with this chance a nest gets 1 to max small plants on the surface above its blocks, so a sharp eye
+  # can tell something is buried there (a dead bush where nothing grows). They are only placed where the plant can
+  # stand (dead bush: sand, red sand, dirt, grass, terracotta), so a gravel nest usually has none. They go when the
+  # nest does. "materials" lists the blocks to pick from; one is chosen at random per sign.
+  signs:
+    enabled: true
+    chance: 0.6
+    max: 2
+    materials: [DEAD_BUSH]
+  # Eggshell fragments: with this chance a nest block (one that is not the egg) holds one fragment instead of a normal
+  # find. It cannot be grown or crafted, so it is the reason to keep digging nests: the Pitcher Filter in the Thirst
+  # plugin is recharged with fragments. It is a marked item (key archaeology:eggshell_fragment, which Thirst reads) on
+  # top of "item", an item that has no use in vanilla, so "item" must be the same in Thirst's
+  # filter.recharge.item. Admins can give some with /nests fragment [player] [amount].
+  fragments:
+    enabled: true
+    chance: 0.25
+    item: PRISMARINE_SHARD
+    name: "Eggshell Fragment"
+    lore: ["A scrap of shell from an old nest.", "It cannot be grown or made."]
+  # The Dowsing Rod finds nests (never ruins). Right-click: a sound, particles and a short message that get stronger
+  # the closer a nest is within range blocks. It never gives a direction or a distance. Each use costs one use, and
+  # the last one breaks the rod. Crafted shapeless from "recipe" (1-9 items); change it with /nests reload.
+  # Admins can give one with /nests rod [player]. Using it needs archaeology.rod.use (everyone by default).
+  rod:
+    enabled: true
+    uses: 30
+    range: 10
+    cooldown-ticks: 30
+    name: "Dowsing Rod"
+    recipe: [STICK, STICK, COPPER_INGOT, COPPER_INGOT]
+  rarity-weights:
+    common: 70
+    uncommon: 22
+    rare: 8
+  # What a nest block holds (no names or lore: a nest is never lore). Pottery sherds here are different from the ones
+  # in the five ruins.
+  loot:
+    common:
+      - {item: torchflower_seeds, weight: 12, amount: 1-3}
+      - {item: pitcher_pod, weight: 12, amount: 1-2}
+      - {item: wheat_seeds, weight: 10, amount: 1-4}
+      - {item: bone, weight: 10, amount: 1-2}
+      - {item: stick, weight: 8, amount: 1-3}
+      - {item: dead_bush, weight: 6}
+      - {item: clay_ball, weight: 8, amount: 1-4}
+      - {item: flint, weight: 8, amount: 1-2}
+      - {item: feather, weight: 8, amount: 1-3}
+      - {item: string, weight: 6, amount: 1-2}
+      - {item: beetroot_seeds, weight: 6, amount: 1-3}
+      - {item: melon_seeds, weight: 5, amount: 1-2}
+      - {item: pumpkin_seeds, weight: 5, amount: 1-2}
+      - {item: rotten_flesh, weight: 5, amount: 1-2}
+    uncommon:
+      - {item: angler_pottery_sherd, weight: 6}
+      - {item: brewer_pottery_sherd, weight: 6}
+      - {item: arms_up_pottery_sherd, weight: 6}
+      - {item: howl_pottery_sherd, weight: 5}
+      - {item: blade_pottery_sherd, weight: 5}
+      - {item: scrape_pottery_sherd, weight: 5}
+      - {item: bone_meal, weight: 8, amount: 2-5}
+      - {item: egg, weight: 6, amount: 1-3}
+      - {item: turtle_scute, weight: 4}
+      - {item: brush, weight: 3}
+    rare:
+      - {item: pitcher_pod, weight: 8, amount: 2-3}
+      - {item: torchflower_seeds, weight: 8, amount: 2-4}
+      - {item: archer_pottery_sherd, weight: 4}
+      - {item: guster_pottery_sherd, weight: 3}
+      - {item: flow_pottery_sherd, weight: 3}
+      - {item: spore_blossom, weight: 4}
+      - {item: moss_block, weight: 5, amount: 2-4}
