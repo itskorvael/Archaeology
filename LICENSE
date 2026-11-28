@@ -1,13 +1,54 @@
 Copyright (c) 2026 itskorvael. All rights reserved.
 
-This software and its source code are made visible for reference only. No
-licence is granted to use, copy, modify, merge, publish, distribute,
-sublicense, or sell copies of it, in whole or in part, or to create derivative
-works from it, without the prior written permission of the copyright holder.
+Archaeology is free to use, but it is not open source. This licence says what you may
+and may not do. Anything not expressly allowed below is reserved by the author.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+1. WHAT YOU MAY DO
+
+   a. Run the unmodified Archaeology plugin on any Minecraft server that you own or
+      administer, free of charge. This includes servers that accept donations
+      or sell ranks, cosmetics or other items; running the plugin on such a
+      server is fine.
+   b. Change the configuration files Archaeology creates (such as config.yml) for
+      your own server.
+   c. Read the source code, and build it yourself, for your own use on your own
+      server.
+   d. Link to the Archaeology GitHub repository and describe the plugin.
+   e. Fork the GitHub repository only to propose changes back to this
+      repository (a pull request), as GitHub's terms allow.
+
+2. WHAT YOU MAY NOT DO, WITHOUT THE AUTHOR'S WRITTEN PERMISSION
+
+   a. Copy, re-upload, mirror, or otherwise distribute Archaeology (the plugin file,
+      the source code, or any part of either) anywhere, including inside
+      modpacks, server packs, installers, hosting-provider catalogs and
+      download sites. Point people to the official GitHub repository instead.
+   b. Publish modified versions, forks or derivative works of Archaeology, or reuse
+      its code or assets in another project.
+   c. Sell, rent, sublicense or charge for the plugin itself. (Charging for
+      access to a server that runs Archaeology is allowed, as stated in 1a.)
+   d. Remove or change copyright notices, or present Archaeology or any part of it
+      as your own work.
+
+3. CONTRIBUTIONS
+
+   If you send the author a change (for example a pull request), you give the
+   author a perpetual, worldwide, irrevocable, royalty-free right to use,
+   change and distribute it as part of Archaeology under any licence the author
+   chooses.
+
+4. TERMINATION
+
+   If you break these terms, your permission under this licence ends
+   automatically. Permission can be restored only by the author in writing.
+
+5. NO WARRANTY
+
+   ARCHAEOLOGY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+   CONNECTION WITH ARCHAEOLOGY OR ITS USE.
+
+Questions or permission requests: https://github.com/itskorvael/
